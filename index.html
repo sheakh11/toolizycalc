@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Toolizy - Professional Financial Calculators for Mortgage, Income Tax, Personal Loans, and Retirement Planning">
+    <meta name="author" content="Dr.Adam">
+    <title>Toolizy - Financial Calculators</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>Toolizy</h1>
+                    <span class="tagline" data-en="Financial Calculators" data-ar="الحاسبات المالية">Financial Calculators</span>
+                </div>
+                <div class="header-actions">
+                    <button class="lang-toggle" id="langToggle">
+                        <span class="lang-icon">🌐</span>
+                        <span class="lang-text">العربية</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title" data-en="Smart Financial Planning Tools" data-ar="أدوات التخطيط المالي الذكية">Smart Financial Planning Tools</h2>
+                <p class="hero-subtitle" data-en="Make informed financial decisions with our professional calculators" data-ar="اتخذ قرارات مالية مدروسة مع حاسباتنا الاحترافية">Make informed financial decisions with our professional calculators</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Tabs -->
+    <section class="calculators-section">
+        <div class="container">
+            <div class="tabs">
+                <button class="tab active" data-tab="mortgage" data-en="Mortgage Calculator" data-ar="حاسبة الرهن العقاري">
+                    <span class="tab-icon">🏠</span>
+                    <span class="tab-text">Mortgage Calculator</span>
+                </button>
+                <button class="tab" data-tab="tax" data-en="Income Tax Calculator" data-ar="حاسبة ضريبة الدخل">
+                    <span class="tab-icon">💰</span>
+                    <span class="tab-text">Income Tax Calculator</span>
+                </button>
+                <button class="tab" data-tab="loan" data-en="Personal Loan Calculator" data-ar="حاسبة القروض الشخصية">
+                    <span class="tab-icon">💳</span>
+                    <span class="tab-text">Personal Loan Calculator</span>
+                </button>
+                <button class="tab" data-tab="retirement" data-en="Retirement Planning" data-ar="حاسبة التقاعد">
+                    <span class="tab-icon">🎯</span>
+                    <span class="tab-text">Retirement Planning</span>
+                </button>
+            </div>
+
+            <!-- Calculator Panels -->
+            <div class="calculator-panels">
+                <!-- Mortgage Calculator -->
+                <div class="calculator-panel active" id="mortgage">
+                    <div class="calculator-card">
+                        <h3 class="calculator-title" data-en="Mortgage Calculator" data-ar="حاسبة الرهن العقاري">Mortgage Calculator</h3>
+                        <p class="calculator-description" data-en="Calculate your monthly mortgage payments and total interest" data-ar="احسب دفعات الرهن العقاري الشهرية والفوائد الإجمالية">Calculate your monthly mortgage payments and total interest</p>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label data-en="Home Price ($)" data-ar="سعر المنزل ($)">Home Price ($)</label>
+                                <input type="number" id="homePrice" value="300000" min="0" step="1000">
+                            </div>
+                            <div class="form-group">
+                                <label data-en="Down Payment ($)" data-ar="الدفعة المقدمة ($)">Down Payment ($)</label>
+                                <input type="number" id="downPayment" value="60000" min="0" step="1000">
+                            </div>
+                            <div class="form-group">
+                                <label data-en="Loan Term (years)" data-ar="مدة القرض (سنوات)">Loan Term (years)</label>
+                                <input type="number" id="loanTerm" value="30" min="1" max="50">
+                            </div>
+                            <div class="form-group">
+                                <label data-en="Interest Rate (%)" data-ar="معدل الفائدة (%)">Interest Rate (%)</label>
+                                <input type="number" id="interestRate" value="3.5" min="0" max="20" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label data-en="Property Tax ($/year)" data-ar="ضريبة العقار ($/سنة)">Property Tax ($/year)</label>
+                                <input type="number" id="propertyTax" value="3000" min="0" step="100">
+                            </div>
+                            <div class="form-group">
+                                <label data-en="Home Insurance ($/year)" data-ar="تأمين المنزل ($/سنة)">Home Insurance ($/year)</label>
+                                <input type="number" id="homeInsurance" value="1200" min="0" step="100">
+                            </div>
+                        </div>
+
+                        <button class="calculate-btn" onclick="calculateMortgage()" data-en="Calculate" data-ar="احسب">Calculate</button>
+
+                        <div class="results" id="mortgageResults" style="display: none;">
+                            <div class="result-card">
+                                <h4 data-en="Monthly Payment" data-ar="الدفعة الشهرية">Monthly Payment</h4>
+                                <p class="result-value" id="monthlyPayment">$0</p>
+                            </div>
+                            <div class="result-card">
+                                <h4 data-en="Total Interest" data-ar="إجمالي الفوائد">Total Interest</h4>
+                                <p class="result-value" id="totalInterest">$0</p>
+                            </div>
+                            <div class="result-card">
+                                <h4 data-en="Total Payment" data-ar="الإجمالي الكلي">Total Payment</h4>
+                                <p class="result-value" id="totalPayment">$0</p>
+                            </div>
+                            <div class="result-breakdown">
+                                <h4 data-en="Payment Breakdown" data-ar="تفاصيل الدفعة">Payment Breakdown</h4>
+                                <div class="breakdown-item">
+                                    <span data-en="Principal & Interest" data-ar="الأصل والفائدة">Principal & Interest</span>
+                                    <span id="principalInterest">$0</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span data-en="Property Tax" data-ar="ضريبة العقار">Property Tax</span>
+                                    <span id="taxMonthly">$0</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span data-en="Home Insurance" data-ar="تأمين المنزل">Home Insurance</span>
+                                    <span id="insuranceMonthly">$0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Income Tax Calculator -->
+                <div class="calculator-panel" id="tax">
+                    <div class="calculator-card">
+                        <h3 class="calculator-title" data-en="Income Tax Calculator" data-ar="حاسبة ضريبة الدخل">Income Tax Calculator</h3>
+                        <p class="calculator-description" data-en="Estimate your income tax based on your annual income" data-ar="احسب ضريبة الدخل بناءً على دخلك السنوي">Estimate your income tax based on your annual income</p>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label data-en="Annual Income ($)" data-ar="الدخل السنوي ($)">Annual Income ($)</label>
+                                <input type="number" id="annualIncome" value="75000" min="0" step="1000">
+                            </div>
+                            <div class="form-group">
+                                <label data-en="Filing Status" data-ar="حالة التقديم">Filing Status</label>
+                                <select id="filingStatus">
+                                    <option value="single" data-en="Single" data-ar="أعزب">Single</option>
+                                    <option value="married" data-en="Married Filing Jointly" data-ar="متزوج (مشترك)">Married Filing Jointly</option>
+                                    <option value="married-separate" data-en="Married Filing Separately" data-ar="متزوج (منفصل)">Married Filing Separately</option>
+                                    <option value="head" data-en="Head of Household" data-ar="رب الأسرة">Head of Household</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label data-en="Deductions ($)" data-ar="الخصومات ($)">Deductions ($)</label>
+                                <input type="number" id="deductions" value="12950" min="0" step="100">
+                            </div>
+                            <div class="form-group">
+                                <label data-en="Tax Credits ($)" data-ar="الإعفاءات الضريبية ($)">Tax Credits ($)</label>
+                                <input type="number" id="taxCredits" value="0" min="0" step="100">
+                            </div>
+                        </div>
+
+                        <button class="calculate-btn" onclick="calculateTax()" data-en="Calculate" data-ar="احسب">Calculate</button>
+
+                        <div class="results" id="taxResults" style="display: none;">
+                            <div class="result-card">
+                                <h4 data-en="Total Tax" data-ar="إجمالي الضريبة">Total Tax</h4>
+                                <p class="result-value" id="totalTax">$0</p>
+                            </div>
+                            <div class="result-card">
+                                <h4 data-en="Effective Tax Rate" data-ar="معدل الضريبة الفعلي">Effective Tax Rate</h4>
+                                <p class="result-value" id="effectiveTaxRate">0%</p>
+                            </div>
+                            <div class="result-card">
+                                <h4 data-en="After-Tax Income" data-ar="الدخل بعد الضريبة">After-Tax Income</h4>
+                                <p class="result-value" id="afterTaxIncome">$0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personal Loan Calculator -->
+                <div class="calculator-panel" id="loan">
+                    <div class="calculator-card">
+                        <h3 class="calculator-title" data-en="Personal Loan Calculator" data-ar="حاسبة القروض الشخصية">Personal Loan Calculator</h3>
+                        <p class="calculator-description" data-en="Calculate monthly payments and total cost of your personal loan" data-ar="احسب الدفعات الشهرية والتكلفة الإجمالية لقرضك الشخصي">Calculate monthly payments and total cost of your personal loan</p>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label data-en="Loan Amount ($)" data-ar="مبلغ القرض ($)">Loan Amount ($)</label>
+                                <input type="number" id="loanAmount" value="15000" min="0" step="500">
+                            </div>
+                            <div class="form-group">
+                                <label data-en="Loan Term (months)" data-ar="مدة القرض (أشهر)">Loan Term (months)</label>
+                                <input type="number" id="loanTermMonths" value="60" min="1" max="360">
+                            </div>
+                            <div class="form-group">
+                                <label data-en="Interest Rate (%)" data-ar="معدل الفائدة (%)">Interest Rate (%)</label>
+                                <input type="number" id="loanInterestRate" value="7.5" min="0" max="30" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label data-en="Origination Fee (%)" data-ar="رسوم الإصدار (%)">Origination Fee (%)</label>
+                                <input type="number" id="originationFee" value="2" min="0" max="10" step="0.1">
+                            </div>
+                        </div>
+
+                        <button class="calculate-btn" onclick="calculateLoan()" data-en="Calculate" data-ar="احسب">Calculate</button>
+
+                        <div class="results" id="loanResults" style="display: none;">
+                            <div class="result-card">
+                                <h4 data-en="Monthly Payment" data-ar="الدفعة الشهرية">Monthly Payment</h4>
+                                <p class="result-value" id="loanMonthlyPayment">$0</p>
+                            </div>
+                            <div class="result-card">
+                                <h4 data-en="Total Interest" data-ar="إجمالي الفوائد">Total Interest</h4>
+                                <p class="result-value" id="loanTotalInterest">$0</p>
+                            </div>
+                            <div class="result-card">
+                                <h4 data-en="Total Cost" data-ar="التكلفة الإجمالية">Total Cost</h4>
+                                <p class="result-value" id="loanTotalCost">$0</p>
+                            </div>
+                            <div class="result-breakdown">
+                                <h4 data-en="Loan Details" data-ar="تفاصيل القرض">Loan Details</h4>
+                                <div class="breakdown-item">
+                                    <span data-en="Origination Fee" data-ar="رسوم الإصدار">Origination Fee</span>
+                                    <span id="feeAmount">$0</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span data-en="APR" data-ar="معدل النسبة السنوي">APR</span>
+                                    <span id="aprRate">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Retirement Planning Calculator -->
+                <div class="calculator-panel" id="retirement">
+                    <div class="calculator-card">
+                        <h3 class="calculator-title" data-en="Retirement Planning Calculator" data-ar="حاسبة التخطيط للتقاعد">Retirement Planning Calculator</h3>
+                        <p class="calculator-description" data-en="Plan for your retirement by calculating future savings" data-ar="خطط لتقاعدك من خلال حساب المدخرات المستقبلية">Plan for your retirement by calculating future savings</p>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label data-en="Current Age" data-ar="العمر الحالي">Current Age</label>
+                                <input type="number" id="currentAge" value="30" min="18" max="100">
+                            </div>
+                            <div class="form-group">
+                                <label data-en="Retirement Age" data-ar="سن التقاعد">Retirement Age</label>
+                                <input type="number" id="retirementAge" value="65" min="18" max="100">
+                            </div>
+                            <div class="form-group">
+                                <label data-en="Current Savings ($)" data-ar="المدخرات الحالية ($)">Current Savings ($)</label>
+                                <input type="number" id="currentSavings" value="50000" min="0" step="1000">
+                            </div>
+                            <div class="form-group">
+                                <label data-en="Monthly Contribution ($)" data-ar="المساهمة الشهرية ($)">Monthly Contribution ($)</label>
+                                <input type="number" id="monthlyContribution" value="500" min="0" step="50">
+                            </div>
+                            <div class="form-group">
+                                <label data-en="Expected Return Rate (%)" data-ar="معدل العائد المتوقع (%)">Expected Return Rate (%)</label>
+                                <input type="number" id="returnRate" value="7" min="0" max="20" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label data-en="Inflation Rate (%)" data-ar="معدل التضخم (%)">Inflation Rate (%)</label>
+                                <input type="number" id="inflationRate" value="2.5" min="0" max="10" step="0.1">
+                            </div>
+                        </div>
+
+                        <button class="calculate-btn" onclick="calculateRetirement()" data-en="Calculate" data-ar="احسب">Calculate</button>
+
+                        <div class="results" id="retirementResults" style="display: none;">
+                            <div class="result-card">
+                                <h4 data-en="Retirement Savings" data-ar="مدخرات التقاعد">Retirement Savings</h4>
+                                <p class="result-value" id="retirementSavings">$0</p>
+                            </div>
+                            <div class="result-card">
+                                <h4 data-en="Total Contributions" data-ar="إجمالي المساهمات">Total Contributions</h4>
+                                <p class="result-value" id="totalContributions">$0</p>
+                            </div>
+                            <div class="result-card">
+                                <h4 data-en="Investment Growth" data-ar="نمو الاستثمار">Investment Growth</h4>
+                                <p class="result-value" id="investmentGrowth">$0</p>
+                            </div>
+                            <div class="result-breakdown">
+                                <h4 data-en="Retirement Summary" data-ar="ملخص التقاعد">Retirement Summary</h4>
+                                <div class="breakdown-item">
+                                    <span data-en="Years to Retirement" data-ar="سنوات حتى التقاعد">Years to Retirement</span>
+                                    <span id="yearsToRetirement">0</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span data-en="Inflation-Adjusted Value" data-ar="القيمة المعدلة للتضخم">Inflation-Adjusted Value</span>
+                                    <span id="inflationAdjusted">$0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="signature" data-en="Designed and Developed by Dr.Adam" data-ar="تصميم وتطوير د.آدم">Designed and Developed by Dr.Adam</p>
+                <p class="copyright">&copy; 2024 Toolizy. <span data-en="All rights reserved." data-ar="جميع الحقوق محفوظة.">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
